@@ -40,6 +40,7 @@ def missing_mean_value(data: pd.DataFrame) -> pd.DataFrame:
     except Exception as e:
         print(f"Error in missing mean value:{e}")
 
+# Modified Included max_depth
 def model_build(
           x_train: pd.DataFrame, 
           y_train: pd.date_range, 
@@ -100,7 +101,7 @@ def main():
         data = pd.read_csv(data_file_path)
         params = read_params(params_file_path)
         test_size = params["data_collection"]["test_size"]
-        max_depth = params["model_building"]["max_depth"]
+        max_depth = params["model_building"]["max_depth"] # Added
         train_data, test_data =  split_data(data,test_size)
         # create raw data path to store
         os.makedirs(raw_data_file_path,exist_ok=True)
