@@ -1,0 +1,3 @@
+- update params.yml with max_depth
+- Updated model_build() function
+- GridSearchCV and RandomizedSearchCV are used for hyperparameter tuning, but RandomSearchCV is better in terms of speed, comuputational cost, coverage.
