@@ -27,3 +27,16 @@ dagshub.init(repo_owner='email4prasanth', repo_name='mlflow_exp_dagshub', mlflow
 ## hyper_log_mlflow_allcombination.py
 - use random_search.cv.results_['params]
 - give run name expliciptly to create Runs under runs.
+- update def model_build() to def hyper_para_folds() to get RandomizedSearchCV object other wise it will return best_model
+
+```sh
+with mlflow.start_run(run_name="RF_Tunning") as parent_run:
+            random_search = hyper_para_folds(n_estimators,max_depth)
+            random_search.fit(x_train, y_train)
+            for i in range(len(random_search.cv_results_['params'])):
+                 with mlflow.start_run(run_name= f"Combination+{i+1}", nested=True) as child_run:
+                      mlflow.log_param("params", random_search.cv_results_['params'][i])
+                      mlflow.log_param("mean_test_score",random_search.cv_results_['mean_test_score'][i] )
+```
+## hyper_log_dagshub_allcombinations_artifacts.py
+- add all the hyper parameters are replace mlfow with dagshub

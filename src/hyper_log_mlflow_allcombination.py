@@ -155,7 +155,5 @@ def main():
 
     except Exception as e:
         print(f"Error in hyper logging:{e}")
-
-
 if __name__ == "__main__":
     main()
